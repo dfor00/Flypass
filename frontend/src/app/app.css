@@ -1,0 +1,31 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1565c0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.brand-icon {
+  margin-right: 0.5rem;
+}
+
+.brand-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.active-link {
+  background: rgba(255,255,255,0.15) !important;
+  border-radius: 4px;
+}
+
+.app-content {
+  min-height: calc(100vh - 64px);
+  background: #f4f6f8;
+}

@@ -1,0 +1,258 @@
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.detail-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-btn {
+  color: #1565c0;
+}
+
+.header-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #888;
+  font-size: 0.85rem;
+  margin: 0 auto;
+}
+
+.form-card {
+  max-width: 600px;
+  margin-bottom: 1.5rem;
+}
+
+.form-centered {
+  display: flex;
+  justify-content: center;
+  padding-top: 1rem;
+}
+
+.form-card-full {
+  width: 100%;
+  max-width: 640px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-left,
+.detail-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.empty-accounts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  color: #aaa;
+}
+
+.empty-accounts mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #ccc;
+}
+
+.panel-card {
+  border-radius: 16px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07) !important;
+}
+
+.client-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.client-info {
+  padding-top: 0.5rem;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #444;
+  font-size: 0.9rem;
+}
+
+.info-row mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #888;
+}
+
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.empty-state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #aaa;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+}
+
+.empty-state-panel mat-icon {
+  font-size: 56px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1rem;
+  color: #ccc;
+}
+
+.empty-msg {
+  color: #aaa;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.empty-msg-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  color: #bbb;
+  text-align: center;
+}
+
+.empty-msg-center mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+/* Card de últimos movimientos: scroll interno */
+.tx-card-content {
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+::ng-deep .tx-card-content {
+  max-height: 280px;
+  overflow-y: auto !important;
+  padding-right: 4px;
+}
+
+/* Transaction list */
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  background: #f8f9fa;
+  font-size: 0.875rem;
+}
+
+.tx-item.deposit {
+  border-left: 4px solid #43a047;
+}
+
+.tx-item.withdrawal {
+  border-left: 4px solid #e53935;
+}
+
+.tx-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tx-item.deposit mat-icon {
+  color: #43a047;
+}
+
+.tx-item.withdrawal mat-icon {
+  color: #e53935;
+}
+
+.tx-type {
+  font-weight: 600;
+  margin-right: 0.25rem;
+}
+
+.tx-date {
+  color: #888;
+  font-size: 0.78rem;
+}
+
+.tx-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.tx-item.deposit .tx-amount {
+  color: #43a047;
+}
+
+.tx-item.withdrawal .tx-amount {
+  color: #e53935;
+}

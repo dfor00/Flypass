@@ -1,0 +1,14 @@
+<mat-toolbar color=primary class=app-toolbar>
+  <mat-icon class=brand-icon>account_balance</mat-icon>
+  <span class=brand-title>Flypass Banking</span>
+  <span class=spacer></span>
+  @for (link of links; track link.path) {
+    <a mat-button [routerLink]=link.path routerLinkActive=active-link>
+      {{ link.label }}
+    </a>
+  }
+</mat-toolbar>
+
+<main class=app-content>
+  <router-outlet />
+</main>

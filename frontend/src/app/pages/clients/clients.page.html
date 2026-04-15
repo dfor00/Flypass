@@ -1,0 +1,202 @@
+<div class="page-container">
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- VISTA: LISTA  (sin cliente seleccionado)          -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  @if (!selectedClient()) {
+
+    <!-- SUBVISTA: Formulario nuevo cliente -->
+    @if (creatingClient()) {
+      <div class="page-header">
+        <div class="detail-title-group">
+          <button mat-icon-button (click)="cancelForm()" class="back-btn" matTooltip="Volver a clientes">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <h1 class="page-title">Nuevo cliente</h1>
+        </div>
+      </div>
+      <div class="form-centered">
+        <mat-card class="panel-card form-card-full">
+          <mat-card-content>
+            <app-client-form
+              [client]="null"
+              (submitForm)="handleClientSubmit($event)"
+              (cancelForm)="cancelForm()">
+            </app-client-form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+
+    <!-- SUBVISTA: Formulario editar cliente desde lista -->
+    @if (editingClient() && !creatingClient()) {
+      <div class="page-header">
+        <div class="detail-title-group">
+          <button mat-icon-button (click)="cancelForm()" class="back-btn" matTooltip="Volver a clientes">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <h1 class="page-title">Editar cliente</h1>
+        </div>
+      </div>
+      <div class="form-centered">
+        <mat-card class="panel-card form-card-full">
+          <mat-card-content>
+            <app-client-form
+              [client]="editingClient()"
+              (submitForm)="handleClientSubmit($event, editingClient()!.id)"
+              (cancelForm)="cancelForm()">
+            </app-client-form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+
+    <!-- SUBVISTA: Listado de clientes -->
+    @if (!creatingClient() && !editingClient()) {
+      <div class="page-header">
+        <h1 class="page-title">Clientes</h1>
+        <button mat-flat-button color="primary" (click)="openCreateForm()">
+          <mat-icon>person_add</mat-icon>
+          Nuevo Cliente
+        </button>
+      </div>
+      @if (loadingClients()) {
+        <div class="spinner-center"><mat-spinner diameter="48"></mat-spinner></div>
+      } @else {
+        <app-client-table
+          [clients]="clients()"
+          (detail)="handleSelectClient($event)"
+          (edit)="startEdit($event)"
+          (remove)="handleDelete($event)"
+          (createAccount)="handleCreateAccount($event)">
+        </app-client-table>
+      }
+    }
+  }
+
+  <!-- ═══════════════════════════════════════════════════ -->
+  <!-- VISTA: DETALLE  (con cliente seleccionado)         -->
+  <!-- ═══════════════════════════════════════════════════ -->
+  @if (selectedClient()) {
+
+    <!-- Header con botón Volver -->
+    <div class="page-header">
+      <div class="detail-title-group">
+        <button mat-icon-button (click)="goBack()" class="back-btn" matTooltip="Volver a clientes">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h1 class="page-title">
+          {{ selectedClient()!.firstName }} {{ selectedClient()!.lastName }}
+        </h1>
+      </div>
+      @if (loadingAccounts() || loadingTransactions()) {
+        <div class="header-loading">
+          <mat-spinner diameter="20"></mat-spinner>
+          <span>{{ loadingAccounts() ? 'Cargando cuentas...' : 'Procesando...' }}</span>
+        </div>
+      }
+    </div>
+
+    <!-- Formulario editar desde detalle -->
+    @if (editingClient()) {
+      <mat-card class="panel-card form-card">
+        <mat-card-header><mat-card-title>Editar cliente</mat-card-title></mat-card-header>
+        <mat-card-content>
+          <app-client-form
+            [client]="editingClient()"
+            (submitForm)="handleClientSubmit($event, editingClient()!.id)"
+            (cancelForm)="cancelForm()">
+          </app-client-form>
+        </mat-card-content>
+      </mat-card>
+    }
+
+    <!-- Grid detalle -->
+    @if (!editingClient()) {
+      <div class="detail-layout">
+
+        <!-- Columna izquierda: info cliente + cuentas -->
+        <div class="detail-left">
+
+          <mat-card class="panel-card" style="height: 187px;">
+            <mat-card-header>
+              <div mat-card-avatar class="client-avatar"><mat-icon>person</mat-icon></div>
+              <mat-card-title>{{ selectedClient()!.firstName }} {{ selectedClient()!.lastName }}</mat-card-title>
+              <mat-card-subtitle>{{ selectedClient()!.email }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content class="client-info">
+              <div class="info-row">
+                <mat-icon>badge</mat-icon>
+                <span>{{ selectedClient()!.identificationType }} {{ selectedClient()!.identificationNumber }}</span>
+              </div>
+              <div class="info-row">
+                <mat-icon>cake</mat-icon>
+                <span>{{ selectedClient()!.birthDate | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </mat-card-content>
+          </mat-card>
+          <div style="height: 80%;">
+          <app-account-list
+            [accounts]="accounts()"
+            [selectedAccountId]="selectedAccount()?.id ?? null"
+            (selectAccount)="handleSelectAccount($event)">
+          </app-account-list>
+          </div>
+
+          @if (!loadingAccounts() && accounts().length === 0) {
+            <div class="empty-accounts">
+              <mat-icon>account_balance</mat-icon>
+              <p>Este cliente no tiene cuentas</p>
+              <button mat-flat-button color="primary" (click)="handleCreateAccount(selectedClient()!)">
+                <mat-icon>add</mat-icon>
+                Crear cuenta
+              </button>
+            </div>
+          }
+        </div>
+
+        <!-- Columna derecha: registrar movimiento + últimos movimientos -->
+        <div class="detail-right">
+          <mat-card class="panel-card">
+            <mat-card-header><mat-card-title>Registrar movimiento</mat-card-title></mat-card-header>
+            <mat-card-content>
+              <app-transaction-form
+                [disabled]="!selectedAccount()"
+                (submitForm)="handleTransaction($event)">
+              </app-transaction-form>
+            </mat-card-content>
+          </mat-card>
+
+          <mat-card class="panel-card">
+            <mat-card-header><mat-card-title>Últimos movimientos</mat-card-title></mat-card-header>
+            <mat-card-content class="tx-card-content">
+              @if (!selectedAccount()) {
+                <p class="empty-msg">Selecciona una cuenta para ver movimientos</p>
+              }
+              @if (selectedAccount() && !loadingTransactions() && transactions().length === 0) {
+                <p class="empty-msg">Sin movimientos registrados</p>
+              }
+              @if (selectedAccount() && !loadingTransactions() && transactions().length > 0) {
+                <div class="tx-list">
+                  @for (tx of transactions(); track tx.id) {
+                    <div class="tx-item" [class.deposit]="tx.type === 'DEPOSIT'" [class.withdrawal]="tx.type === 'WITHDRAWAL'">
+                      <div class="tx-left">
+                        <mat-icon>{{ tx.type === 'DEPOSIT' ? 'arrow_downward' : 'arrow_upward' }}</mat-icon>
+                        <span class="tx-type">{{ tx.type === 'DEPOSIT' ? 'Consignación' : 'Retiro' }}</span>
+                        <span class="tx-date">{{ tx.createdAt | date:'dd/MM/yy HH:mm' }}</span>
+                      </div>
+                      <div class="tx-amount">
+                        {{ tx.type === 'DEPOSIT' ? '+' : '-' }}{{ tx.amount | currency:'COP':'symbol-narrow':'1.0-0' }}
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </mat-card-content>
+          </mat-card>
+        </div>
+      </div>
+    }
+  }
+
+</div>

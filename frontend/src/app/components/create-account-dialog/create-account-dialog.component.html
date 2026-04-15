@@ -1,0 +1,31 @@
+<h2 mat-dialog-title class="dialog-title">
+  <mat-icon>account_balance_wallet</mat-icon>
+  Crear cuenta
+</h2>
+
+<mat-dialog-content>
+  <p class="dialog-subtitle">Selecciona el tipo de cuenta a crear</p>
+
+  <form [formGroup]="form">
+    <mat-radio-group formControlName="type" class="type-group">
+      @for (opt of accountTypes; track opt.value) {
+        <label class="type-card" [class.selected]="form.controls.type.value === opt.value">
+          <mat-radio-button [value]="opt.value"></mat-radio-button>
+          <div class="type-info">
+            <div class="type-label">{{ opt.label }}</div>
+            <div class="type-prefix">{{ opt.prefix }}</div>
+            <div class="type-desc">{{ opt.description }}</div>
+          </div>
+        </label>
+      }
+    </mat-radio-group>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancelar</button>
+  <button mat-flat-button color="primary" (click)="confirm()" [disabled]="form.invalid">
+    <mat-icon>add</mat-icon>
+    Crear cuenta
+  </button>
+</mat-dialog-actions>

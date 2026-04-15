@@ -1,0 +1,46 @@
+<div class="table-wrapper">
+  <table mat-table [dataSource]="clients" class="mat-elevation-z1">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef>Cliente</th>
+      <td mat-cell *matCellDef="let client" (click)="detail.emit(client)">
+        <div class="client-name">{{ fullName(client) }}</div>
+        <small>{{ client.email }}</small>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="email">
+      <th mat-header-cell *matHeaderCellDef>Correo</th>
+      <td mat-cell *matCellDef="let client">{{ client.email }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="identification">
+      <th mat-header-cell *matHeaderCellDef>Identificación</th>
+      <td mat-cell *matCellDef="let client">
+        {{ client.identificationType }} {{ client.identificationNumber }}
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef></th>
+      <td mat-cell *matCellDef="let client" class="actions">
+        <button mat-icon-button color="primary" (click)="createAccount.emit(client); $event.stopPropagation()" aria-label="Crear cuenta" matTooltip="Crear cuenta">
+          <mat-icon>account_balance_wallet</mat-icon>
+        </button>
+        <button mat-icon-button (click)="edit.emit(client); $event.stopPropagation()" aria-label="Editar" matTooltip="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="remove.emit(client); $event.stopPropagation()" aria-label="Eliminar" matTooltip="Eliminar">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+  </table>
+
+  <div class="empty-state" *ngIf="clients.length === 0">
+    <mat-icon>person_off</mat-icon>
+    <p>No hay clientes registrados</p>
+  </div>
+</div>

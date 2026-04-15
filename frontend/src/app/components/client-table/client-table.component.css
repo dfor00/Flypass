@@ -1,0 +1,35 @@
+.table-wrapper {
+  background: #fff;
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  padding: 1rem;
+}
+
+mat-table {
+  width: 100%;
+}
+
+.client-name {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--on-surface-muted);
+}
+
+.empty-state mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.5rem;
+  color: var(--on-surface-muted);
+}

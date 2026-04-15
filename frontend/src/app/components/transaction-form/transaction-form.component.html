@@ -1,0 +1,23 @@
+<form [formGroup]="form" (ngSubmit)="handleSubmit()" class="transaction-form">
+
+  <!-- Tipo: radio buttons horizontales -->
+  <mat-radio-group formControlName="type" class="type-group">
+    <mat-radio-button value="DEPOSIT" [disabled]="disabled">Consignación</mat-radio-button>
+    <mat-radio-button value="WITHDRAWAL" [disabled]="disabled">Retiro</mat-radio-button>
+  </mat-radio-group>
+
+  <!-- Monto + Botón en la misma fila -->
+  <div class="form-bottom">
+    <mat-form-field appearance="outline" class="amount-field">
+      <mat-label>Monto</mat-label>
+      <input matInput type="number" formControlName="amount" min="1" [disabled]="disabled" />
+      <mat-error *ngIf="form.controls.amount.hasError('required')">El monto es obligatorio</mat-error>
+      <mat-error *ngIf="form.controls.amount.hasError('min')">Debe ser mayor a 0</mat-error>
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit" [disabled]="loading || disabled" class="submit-btn">
+      Registrar
+    </button>
+  </div>
+
+</form>

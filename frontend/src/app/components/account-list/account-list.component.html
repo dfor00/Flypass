@@ -1,0 +1,14 @@
+<mat-card class="account-card">
+  <mat-card-title>Cuentas</mat-card-title>
+  <mat-card-content>
+    <mat-nav-list>
+      <a mat-list-item *ngFor="let account of accounts" (click)="selectAccount.emit(account)" [class.active]="account.id === selectedAccountId">
+        <div matListItemTitle>{{ formatType(account) }} · {{ account.accountNumber }}</div>
+        <div matListItemLine>Saldo: {{ account.balance | currency:'COP':'symbol-narrow' }}</div>
+      </a>
+    </mat-nav-list>
+    <div class="empty" *ngIf="accounts.length === 0">
+      No hay cuentas asociadas
+    </div>
+  </mat-card-content>
+</mat-card>
